@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태양광발전현황 테마 프로토타입</title>
+<meta name="claude:search" content="태양광 발전 현황 사이니지 화면 네 가지 테마를 HTML로 구현한 웹 프로토타입입니다. 흰 메인 화면에서 테마 1~4 버튼을 누르면 1920×1080 화면이 창 크기에 맞춰 열리고, 메인으로 돌아가거나 다른 테마로 이동할 수 있습니다. 지표 행, 센서 카드, 텍스트 스타일을 공용 컴포넌트와 토큰으로 구성한 디지털 사이니지 시안입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Jua&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<style>
+/* ===== 공용 토큰 (피그마 Signage 텍스트 스타일 · 색상 변수) ===== */
+:root{
+  color-scheme:light;
+  --text-dark:#10131a; --text-white:#fff;
+  --navy-900:#0A2A5E; --glow:#6FC3FF; --gold:#F2C230;
+  --ui-ink:#14181f; --ui-line:#e3e7ee;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:#fff;color:var(--ui-ink);font-family:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 텍스트 스타일 12종 (line-height 120%) */
+.t{line-height:1.2;white-space:nowrap}
+.heading-xl{font-size:88px;font-weight:900;letter-spacing:-2px}
+.heading-l {font-size:68px;font-weight:900;letter-spacing:-2px}
+.heading-m {font-size:60px;font-weight:900;letter-spacing:-1px}
+.number-l  {font-size:68px;font-weight:900}
+.number-m  {font-size:56px;font-weight:900}
+.number-s  {font-size:44px;font-weight:900}
+.number-xs {font-size:40px;font-weight:900}
+.label-xl  {font-size:60px;font-weight:700}
+.label-l   {font-size:54px;font-weight:700;letter-spacing:-1px}
+.label-m   {font-size:40px;font-weight:700}
+.label-s   {font-size:36px;font-weight:700;letter-spacing:-1px}
+.body      {font-size:30px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ===== 메인 ===== -->
+<style>
+#home{min-height:100%;display:grid;place-items:center;padding:32px 16px}
+#home h1{font-size:28px;font-weight:700;text-align:center;margin-bottom:32px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btns button,.bar button{font:inherit;font-weight:700;color:var(--ui-ink);background:#fff;border:1.5px solid var(--ui-line);cursor:pointer}
+.btns button{font-size:18px;min-width:180px;min-height:64px;padding:0 28px;border-radius:14px}
+.btns button:hover{border-color:#1a5bc0;color:#1a5bc0}
+button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
+</style>
+<main id="home">
+  <div>
+    <h1>태양광발전현황</h1>
+    <div class="btns">
+      <button data-go="theme-1">테마1</button>
+      <button data-go="theme-2">테마2</button>
+      <button data-go="theme-3">테마3</button>
+      <button data-go="theme-4">테마4</button>
+    </div>
+  </div>
+</main>
+
+<!-- ===== 테마 뷰어 (1920×1080 스테이지를 창에 맞춰 축소) ===== -->
+<style>
+#view{position:fixed;inset:0;background:#0b0d12;display:none;flex-direction:column}
+#view.on{display:flex}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid var(--ui-line)}
+.bar button{font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border-width:1px}
+.bar button[aria-current=true]{background:var(--ui-ink);color:#fff;border-color:var(--ui-ink)}
+.bar .sp{flex:1}
+#fit{flex:1;position:relative;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;display:none;color:var(--text-dark)}
+.stage.on{display:block}
+.stage .a{position:absolute}
+.stage img{display:block}
+</style>
+<section id="view">
+  <div class="bar">
+    <button data-go="">← 메인</button>
+    <span class="sp"></span>
+    <button data-go="theme-1">테마1</button>
+    <button data-go="theme-2">테마2</button>
+    <button data-go="theme-3">테마3</button>
+    <button data-go="theme-4">테마4</button>
+  </div>
+  <div id="fit">
+
+<!-- ===== 공용 컴포넌트: Metric Row (Size L/M × Style Divider/Card/Plain × Tone blue/green) ===== -->
+<style>
+.mr{display:flex;align-items:center;gap:26px}
+.mr .ib{display:grid;place-items:center;flex:none}
+.mr .lb{display:flex;justify-content:space-between;align-items:center;flex:none;color:var(--text-dark)}
+.mr .vb{display:flex;align-items:center;justify-content:flex-end;flex:none;color:#fff;border:solid transparent;
+  background:linear-gradient(180deg,#1D529F 0%,#0F3A7E 45%,#0A2A5E 100%) padding-box,linear-gradient(180deg,#fff,#A8E0FF 35%,#5BBEFF) border-box}
+.mr .vt{text-shadow:0 0 var(--vts) rgba(191,230,255,.55);position:relative}
+.mr .un{color:var(--text-dark)}
+.mr .ib{background:linear-gradient(180deg,#1A5BC0,#0A2A5E)}
+
+/* Size L */
+.mr.L{width:986px;padding:12px 0}
+.mr.L .ib{width:90px;height:90px;border-radius:18px;box-shadow:0 4px 10px rgba(0,30,90,.35)}
+.mr.L .ib img{width:74px;height:74px}
+.mr.L .lb{width:340px}
+.mr.L .vb{--vts:6px;width:300px;height:96px;border-radius:22px;padding:0 40px;border-width:2.5px;
+  box-shadow:0 0 12px 2px #6FD0FF,0 0 30px 3px rgba(79,184,255,.55),inset 0 0 14px rgba(138,216,255,.7),inset 0 3px 2px rgba(255,255,255,.6)}
+/* Size M */
+.mr.M{gap:17px}
+.mr.M .ib{width:58px;height:58px;border-radius:12px;box-shadow:0 3px 6px rgba(0,30,90,.35)}
+.mr.M .ib img{width:47px;height:47px}
+.mr.M .vb{--vts:4px;height:61px;border-radius:14px;padding:0 26px;border-width:1.6px;
+  box-shadow:0 0 8px 1.3px #6FD0FF,0 0 19px 1.9px rgba(79,184,255,.55),inset 0 0 9px rgba(138,216,255,.7),inset 0 2px 1px rgba(255,255,255,.6)}
+/* Style */
+.mr.divider{border-bottom:4px solid rgba(15,62,134,.18)}
+.mr.divider:last-child{border-bottom:0}
+.mr.card{width:700px;height:87px;padding:5px 32px 5px 10px;border-radius:23px;background:rgba(237,250,255,.82);border:2px solid rgba(255,255,255,.92);box-shadow:0 3px 7px rgba(5,59,112,.14)}
+.mr.card .lb{width:234px}
+.mr.card .vb{width:216px}
+.mr.plain{width:620px;height:82px;padding:8px 0}
+.mr.plain .lb{width:218px}
+.mr.plain .vb{width:192px;justify-content:center}
+/* Tone green (Thema-03) */
+.mr.green .ib{background:linear-gradient(180deg,#75C316,#349308 58%,#1F6706);border:.6px solid rgba(232,255,207,.6)}
+.mr.green .vb{background:linear-gradient(180deg,#508953,#255F12 18%,#17490A 70%,#0B3506) padding-box,linear-gradient(180deg,#A7BC91,#6C8A62 42%,#92AD82) border-box}
+</style>
+
+<!-- ===== Thema-01 ===== -->
+<style>
+#theme-1 .hd{left:0;top:0;width:1920px;height:168px;background:linear-gradient(180deg,rgba(5,26,73,.85),rgba(4,39,100,.35));backdrop-filter:blur(40px)}
+#theme-1 .glowline{left:0;top:162px;width:1920px;height:6px;background:linear-gradient(90deg,rgba(111,195,255,0),#6FC3FF 20%,#fff 50%,#6FC3FF 80%,rgba(111,195,255,0));box-shadow:0 0 12px #6FC3FF}
+#theme-1 .title{left:180px;top:28px}
+#theme-1 .title span{display:block}
+#theme-1 .title .bk{color:#0A2350;-webkit-text-stroke:4px #0A2350;filter:drop-shadow(0 5px 0 rgba(7,26,69,.95)) drop-shadow(0 9px 7px rgba(0,8,20,.5))}
+#theme-1 .title .fr{position:absolute;inset:0;color:transparent;background:linear-gradient(180deg,#fff 0%,#F3F9FF 48%,#D4EAFF 52%,#9FCBF5 100%);-webkit-background-clip:text;background-clip:text}
+#theme-1 .school{left:1351px;top:29px;width:517px;height:104px;display:flex;align-items:center;gap:24px;padding-left:40px;border-radius:30px;
+  background:linear-gradient(180deg,#fff,#DCE9F7);border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,30,90,.35)}
+#theme-1 .panel{left:52px;top:208px;width:1090px;height:790px;padding:34px 0 0 52px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(235,246,255,.82),rgba(205,230,250,.72));border:3px solid rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 2px rgba(111,195,255,.45),0 0 30px rgba(111,195,255,.5),inset 0 0 40px rgba(255,255,255,.4)}
+#theme-1 .sensor{top:208px;width:270px;height:352px;padding:20px 16px;border-radius:30px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
+  background:radial-gradient(90% 125% at 0% 0%,rgba(255,255,255,.45),rgba(191,231,255,.22) 40%,rgba(111,195,255,.06) 75%,rgba(111,195,255,0)),
+             linear-gradient(135deg,rgba(159,219,255,.28),rgba(111,195,255,.07) 35%,rgba(111,195,255,0) 60%),linear-gradient(180deg,#1C5FC4,#0B2E6B);
+  border:3px solid #a8dcff;border-color:#DDF2FF #5FA8E8 #3B7FD0 #A8DCFF;
+  box-shadow:-2px -2px 16px rgba(127,212,255,.45),0 0 16px rgba(79,184,255,.35),inset 2px 2px 6px rgba(230,246,255,.3)}
+#theme-1 .sensor .ic{width:100px;height:100px;object-fit:contain}
+#theme-1 .sensor .vb{width:232px;height:80px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#1D529F,#0F3A7E 45%,#0A2A5E);
+  border:2.5px solid #A8E0FF;box-shadow:0 0 12px 2px #6FD0FF,0 0 30px 3px rgba(79,184,255,.55),inset 0 0 14px rgba(138,216,255,.7),inset 0 3px 2px rgba(255,255,255,.6)}
+#theme-1 .sensor .vb span{text-shadow:0 0 6px rgba(191,230,255,.55)}
+#theme-1 .contact{left:1304px;top:912px;width:560px;height:86px;border-radius:43px;display:flex;align-items:center;gap:18px;padding-left:58px;
+  background:linear-gradient(180deg,#0F2A40,#06141F);border:3px solid var(--gold);box-shadow:0 0 14px rgba(242,194,48,.5);color:#fff}
+</style>
+<div class="stage" id="theme-1" aria-label="테마1 화면">
+  <img class="a" src="img/bg1.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+  <div class="a hd"></div>
+  <div class="a glowline"></div>
+  <img class="a" src="img/logo.png" alt="" style="left:52px;top:31px;width:100px;height:100px">
+  <div class="a t heading-xl title" aria-label="태양광발전현황"><span class="bk" aria-hidden="true">태양광발전현황</span><span class="fr" aria-hidden="true">태양광발전현황</span></div>
+  <div class="a school"><img src="img/icon/clover.svg" alt="" width="80" height="85"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a panel" data-rows="L divider blue"></div>
+  <div class="a sensor" style="left:1304px"><img class="ic" src="img/icon/sun.svg" alt=""><span class="t label-m">일사량</span><div class="vb"><span class="t number-m" data-bind="irradiance"></span></div><span class="t label-m">W/m²</span></div>
+  <div class="a sensor" style="left:1594px"><img class="ic" src="img/icon/thermometer.svg" alt=""><span class="t label-m">모듈온도</span><div class="vb"><span class="t number-m" data-bind="moduleTemp"></span></div><span class="t label-m">°C</span></div>
+  <img class="a" src="img/mascot.png" alt="" style="left:1520px;top:588px;width:344px;height:384px;object-fit:contain;z-index:1">
+  <div class="a contact" style="z-index:2"><img src="img/icon/phone.svg" alt="" width="56" height="56"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+
+<!-- ===== Thema-02 ===== -->
+<style>
+.bluebar{background:linear-gradient(180deg,#61CFFF 0%,#196BB2 12%,#063D7D 41%,#052F66 86%,#0963A2 100%);border:2.5px solid rgba(243,251,255,.95);box-shadow:0 .6px 12px rgba(119,231,255,.55);color:#fff}
+#theme-2 .photo{left:40px;top:140px;width:861px;height:320px;border-radius:29px;border:3.7px solid #fff;object-fit:cover;box-shadow:0 4px 12px rgba(16,82,137,.25)}
+#theme-2 .intro{left:933px;top:40px;width:947px;height:420px;border-radius:28px;border:3px solid rgba(255,255,255,.96);
+  background:linear-gradient(180deg,rgba(246,252,255,.97),rgba(228,244,255,.94) 65%,rgba(208,235,251,.94));padding:40px 43px}
+#theme-2 .intro p{white-space:pre-line;line-height:1.2;color:var(--text-dark)}
+#theme-2 .hl{background:linear-gradient(180deg,#FAF5A8,#F3E77A);-webkit-background-clip:text;background-clip:text;color:transparent}
+#theme-2 .mp{left:350px;top:594px;width:1512px;height:340px;border-radius:38px;background:rgba(184,224,250,.84);border:2.5px solid rgba(243,253,255,.95);box-shadow:0 5.6px 18px rgba(16,82,137,.25)}
+#theme-2 .col{display:flex;flex-direction:column;gap:12px}
+</style>
+<div class="stage" id="theme-2" aria-label="테마2 화면">
+  <img class="a" src="img/bg2.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
+  <div class="a bluebar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
+    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span></div>
+  <img class="a photo" src="img/campus.jpg" alt="학교 전경">
+  <div class="a intro"><p class="label-s" data-bind="intro"></p></div>
+  <div class="a bluebar" style="left:238px;top:482px;width:1444px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:31px">
+    <img src="img/logo.png" alt="" width="84" height="84"><span class="t heading-m">우리 시설에 설치된 <span class="hl">태양광발전현황</span></span></div>
+  <img class="a" src="img/kids.png" alt="" style="left:58px;top:594px;width:252px;height:359px;object-fit:contain">
+  <div class="a mp"></div>
+  <div class="a col" data-rows="M card blue" data-range="0,3" style="left:385px;top:621px"></div>
+  <div class="a" style="left:1105px;top:630px;width:2px;height:267px;background:rgba(244,252,255,.9)"></div>
+  <div class="a col" data-rows="M card blue" data-range="3,6" style="left:1127px;top:621px"></div>
+  <div class="a bluebar" style="left:704px;top:975px;width:512px;height:65px;border-radius:33px;display:flex;align-items:center;justify-content:center;gap:20px">
+    <img src="img/icon/phone.svg" alt="" width="42" height="42"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+
+<!-- ===== Thema-03 ===== -->
+<style>
+.greenbar{background:linear-gradient(180deg,#70AE3C 0%,#28670C 12%,#154F08 62%,#0B3706 92%,#387C25 100%) padding-box,
+  linear-gradient(180deg,rgba(255,255,255,.96),rgba(208,247,172,.7) 50%,rgba(164,230,207,.76)) border-box;border:2px solid transparent;color:#fff}
+.mintcard{background:linear-gradient(180deg,#fff,#F4F9F4) padding-box,linear-gradient(180deg,#FBFFFB,#E2F9EC 36%,#A6E6DF) border-box;border:solid transparent}
+#theme-3 .lead{top:145px;color:var(--text-dark);text-shadow:0 0 9px rgba(255,255,255,.92)}
+#theme-3 .step{top:253px;width:445px;height:350px}
+#theme-3 .step .cardbg{position:absolute;left:0;top:173px;width:445px;height:177px;border-radius:30px;border:1.5px solid rgba(255,255,255,.76);
+  background:linear-gradient(180deg,rgba(192,228,239,.93),rgba(219,240,246,.96) 55%,#fff);box-shadow:0 7px 12px rgba(48,100,87,.3)}
+#theme-3 .step .il{position:absolute;left:3px;top:3px;width:440px;height:170px}
+#theme-3 .step .pill{position:absolute;top:192px;left:50%;transform:translateX(-50%);height:56px;display:flex;align-items:center;gap:12px;padding:0 18px 0 2px;border-radius:29px;color:#fff;
+  background:linear-gradient(180deg,#087CA6,#075782 42%,#063150);border:2px solid rgba(195,235,246,.9)}
+#theme-3 .step .num{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#087CA6,#075782 42%,#063150);border:2px solid rgba(202,239,251,.82)}
+#theme-3 .step .desc{position:absolute;top:258px;left:0;right:0;text-align:center;white-space:pre-line}
+#theme-3 .mp{left:32px;top:617px;width:1368px;height:356px;border-radius:44px;border-width:6px;box-shadow:0 2px 13px rgba(135,244,226,.72),0 8px 12px rgba(36,93,36,.25)}
+#theme-3 .col{display:flex;flex-direction:column;gap:9px}
+#theme-3 .tree{left:1418px;top:622px;width:470px;height:346px;border-radius:43px;border-width:5px;box-shadow:0 5px 10px rgba(42,101,28,.35);overflow:hidden}
+#theme-3 .gold{left:1469px;top:870px;width:282px;height:72px;border-radius:19px;padding-left:26px;display:flex;align-items:center;color:#fff;
+  background:linear-gradient(180deg,#B78816,#9B6A06 22%,#744B04 75%,#926811);border:2px solid rgba(249,223,162,.85);box-shadow:0 3px 5px rgba(101,70,6,.31)}
+</style>
+<div class="stage" id="theme-3" aria-label="테마3 화면">
+  <img class="a" src="img/bg3.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
+  <img class="a" src="img/balloons.png" alt="" style="left:1748px;top:231px;width:130px;height:350px">
+  <div class="a greenbar" style="left:632px;top:19px;width:656px;height:102px;border-radius:51px;display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 5px 9px rgba(18,50,19,.38)">
+    <img src="img/icon/clover.svg" alt="" width="76" height="81"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a t heading-l lead" style="left:263px">우리 시설에는</div>
+  <div class="a greenbar" style="left:656px;top:141px;width:474px;height:90px;border-radius:24px;display:grid;place-items:center;box-shadow:0 5px 8px rgba(22,55,8,.38)">
+    <span class="t heading-l" style="color:#FFF172">태양광발전장치</span></div>
+  <div class="a t heading-l lead" style="left:1144px">가 설치되어 있어요</div>
+  <div id="steps"></div>
+  <img class="a" src="img/icon/arrow.svg" alt="" style="left:680px;top:348px;width:50px;height:77px">
+  <img class="a" src="img/icon/arrow.svg" alt="" style="left:1189px;top:348px;width:50px;height:77px">
+  <div class="a mintcard mp"></div>
+  <div class="a col" data-rows="M plain green" data-range="0,3" style="left:78px;top:663px"></div>
+  <div class="a" style="left:715px;top:674px;width:2px;height:243px;background:#A6C8BB"></div>
+  <div class="a col" data-rows="M plain green" data-range="3,6" style="left:737px;top:663px"></div>
+  <div class="a mintcard tree"><img src="img/seedling.png" alt="두 손에 담긴 묘목" style="width:462px;height:197px;margin:0 -1px"></div>
+  <img class="a" src="img/icon/trees.svg" alt="" style="left:1456px;top:811px;width:51px;height:48px">
+  <div class="a t label-m" style="left:1516px;top:811px">나무심는 효과(누적)</div>
+  <div class="a gold"><span class="t number-m" data-bind="trees"></span></div>
+  <div class="a t label-m" style="left:1764px;top:882px">그루</div>
+  <div class="a greenbar" style="left:689px;top:988px;width:542px;height:72px;border-radius:36px;border-width:2.4px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 4px 8px rgba(18,44,11,.36)">
+    <img src="img/icon/phone.svg" alt="" width="52" height="52"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+
+<!-- ===== Thema-04 (3D 클레이 · 초등) ===== -->
+<style>
+#theme-4{background:#fff4d9;color:#2b2350;--jua:"Jua","Noto Sans KR",sans-serif;--num:"Baloo 2","Noto Sans KR",sans-serif}
+#theme-4 .jua{font-family:var(--jua);font-weight:400;line-height:1.25;white-space:nowrap}
+#theme-4 .num{font-family:var(--num);font-weight:800;line-height:1;white-space:nowrap}
+#theme-4 .nk{font-weight:700;line-height:1.2;white-space:nowrap}
+#theme-4 .bub{border-radius:50%}
+#theme-4 .pill{border-radius:999px;display:flex;align-items:center}
+#theme-4 .clay{--c:#7ccb8f;--d:5px;box-shadow:0 var(--d) 0 var(--c),0 19px 28px rgba(58,42,0,.1),inset 0 5px 4px rgba(255,255,255,.85),inset 0 -6px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+#theme-4 .dot{width:16px;height:16px;border-radius:50%;flex:none}
+#theme-4 .hl{position:relative;display:inline-block}
+#theme-4 .hl::before{content:"";position:absolute;left:-8px;right:-8px;top:49px;height:40px;background:#ffd23f;border-radius:12px;z-index:-1}
+#theme-4 .wx{left:1084px;top:105px;width:756px;height:118px;padding:14px 36px 14px 20px;gap:28px;background:#fff;border:2px solid #f1e6c8;box-shadow:0 8px 24px rgba(58,42,0,.08)}
+#theme-4 .wi{display:flex;align-items:center;gap:12px}
+#theme-4 .wi img{width:56px;height:56px}
+#theme-4 .wi .row{display:flex;align-items:center;gap:8px}
+#theme-4 .wi .chip{padding:2px 10px;border-radius:999px;font-size:18px}
+#theme-4 .wi .vr{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+#theme-4 .sep{width:2px;height:40px;border-radius:1px;background:#efe5cc;flex:none}
+#theme-4 .hero{left:80px;top:259px;width:720px;height:676px;border-radius:48px;background:#3d9bff url(img/d-hero.jpg) center/cover;color:#fff;
+  box-shadow:0 12px 0 #1f6fe0,0 26px 28px rgba(58,42,0,.1),inset 0 5px 4px rgba(255,255,255,.85),inset 0 -6px 10px rgba(31,111,224,.35)}
+#theme-4 .pbar{left:48px;top:592px;width:624px;height:32px;border-radius:16px;background:rgba(255,255,255,.35);box-shadow:inset 0 4px 6px rgba(11,63,156,.35);overflow:hidden}
+#theme-4 .pbar i{display:block;height:100%;border-radius:16px;background:#ffd23f;box-shadow:inset 0 5px 3px rgba(255,255,255,.8),inset 0 -5px 4px rgba(229,154,0,.6)}
+#theme-4 .mc{top:259px;width:316px;height:300px;border-radius:40px;background:var(--c);box-shadow:0 14px 28px rgba(58,42,0,.1)}
+#theme-4 .mc .face{position:absolute;inset:0 0 10px;border-radius:40px;background:#fff;box-shadow:inset 0 5px 4px rgba(255,255,255,.85),inset 0 -6px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+#theme-4 .mc img{position:absolute;left:36px;top:26px;width:96px;height:96px}
+#theme-4 .mc .lb{position:absolute;left:36px;top:127px;font-size:30px}
+#theme-4 .mc .vr{position:absolute;left:36px;top:170px;display:flex;align-items:baseline;gap:10px}
+#theme-4 .eco{left:836px;top:595px;width:1004px;height:340px;border-radius:48px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.42) 45%,rgba(255,255,255,0) 68%),#8fe3b6 url(img/d-eco.jpg) center/cover;
+  box-shadow:0 12px 0 #4dbf82,0 26px 28px rgba(58,42,0,.1),inset 0 5px 4px rgba(255,255,255,.85),inset 0 -6px 10px rgba(77,191,130,.35)}
+#theme-4 .eco .a,#theme-4 .hero .a{position:absolute}
+#theme-4 .ev{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+#theme-4 .foot{left:80px;top:971px;height:45px;display:flex;align-items:center;gap:12px}
+#theme-4 .step{padding:6px 18px;border-radius:999px;font-size:26px}
+</style>
+<div class="stage" id="theme-4" aria-label="테마4 화면">
+  <div class="a bub" style="left:-200px;top:-260px;width:620px;height:620px;background:rgba(255,224,138,.55)"></div>
+  <div class="a bub" style="left:1640px;top:-140px;width:420px;height:420px;background:rgba(191,227,255,.7)"></div>
+  <div class="a bub" style="left:1720px;top:860px;width:300px;height:300px;background:rgba(255,201,189,.55)"></div>
+  <div class="a bub" style="left:-60px;top:900px;width:180px;height:180px;background:rgba(191,240,212,.7)"></div>
+
+  <div class="a pill clay" style="left:80px;top:64px;height:54px;padding:8px 22px;gap:10px;background:#fff">
+    <span class="dot" style="background:#34b36a"></span><span class="jua" style="font-size:30px;color:#1f7a45" data-bind="school"></span></div>
+  <div class="a jua" style="left:80px;top:128px;font-size:76px;display:flex;gap:20px;isolation:isolate">
+    <span>우리 학교</span><span class="hl">태양광</span><span>발전 현황</span></div>
+
+  <div class="a pill wx">
+    <div class="wi"><img src="img/d-w-sun.png" alt=""><div>
+      <div class="row"><span class="jua" style="font-size:22px;color:#7a4a00">햇빛 세기</span><span class="jua chip" style="background:#fff1c2;color:#c98a00">쨍쨍해요</span></div>
+      <div class="vr"><span class="num" style="font-size:36px" data-bind="irradiance"></span><span class="nk" style="font-size:18px;color:#c98a00">W/m²</span></div></div></div>
+    <span class="sep"></span>
+    <div class="wi"><img src="img/d-w-temp.png" alt=""><div>
+      <div class="row"><span class="jua" style="font-size:22px;color:#9a3420">패널 온도</span><span class="jua chip" style="background:#ffe3dc;color:#e0634a">적당해요</span></div>
+      <div class="vr"><span class="num" style="font-size:36px" data-bind="moduleTemp"></span><span class="nk" style="font-size:18px;color:#e0634a">°C</span></div></div></div>
+    <span class="sep"></span>
+    <div><div class="num" style="font-size:40px;line-height:1.6" id="t4-time"></div><div class="nk" style="font-size:18px;font-weight:500;color:#7b7398" id="t4-date"></div></div>
+  </div>
+
+  <div class="a hero">
+    <div class="a pill clay" style="left:48px;top:100px;height:49px;padding:8px 20px;gap:10px;background:#fff;--c:#1f6fe0;--d:4px">
+      <span class="dot" style="width:14px;height:14px;background:#ff5a5a"></span><span class="jua" style="font-size:26px;color:#1f5fd0">실시간</span></div>
+    <div class="a jua" style="left:48px;top:169px;font-size:52px">지금<br>만들고 있는 전기</div>
+    <div class="a" style="left:48px;top:319px;display:flex;align-items:baseline;gap:14px">
+      <span class="num" style="font-size:200px;line-height:.9;text-shadow:0 8px 0 #1a5fcc" data-bind="current"></span>
+      <span class="num" style="font-size:72px;color:#ffe15a;text-shadow:0 4px 0 #1a5fcc">kW</span></div>
+    <div class="a" style="left:48px;top:520px;width:624px;display:flex;justify-content:space-between;align-items:flex-start">
+      <span class="nk" style="font-size:26px">설치 용량 <span data-bind="capacity"></span> kW 중</span>
+      <span class="num" style="font-size:34px;color:#ffe15a" data-bind="ratio"></span></div>
+    <div class="a pbar"><i id="t4-bar"></i></div>
+  </div>
+
+  <div id="t4-cards"></div>
+
+  <div class="a eco">
+    <div class="a jua" style="left:44px;top:40px;font-size:48px;color:#0e5a36">햇빛으로 지구를 지켰어요!</div>
+    <div class="a nk" style="left:44px;top:106px;font-size:24px;font-weight:500;color:#1e6b44">우리 학교 발전소가 지금까지 만든 환경 효과예요</div>
+    <div class="a" style="left:44px;top:205px;display:flex;align-items:center;gap:28px">
+      <div><div class="jua" style="font-size:26px;color:#0e5a36">줄인 탄소 <span class="nk" style="font-size:22px">(CO₂)</span></div>
+        <div class="ev"><span class="num" style="font-size:60px" data-bind="co2"></span><span class="nk" style="font-size:23px;color:#0e5a36">ton</span></div></div>
+      <span style="width:3px;height:84px;border-radius:2px;background:rgba(14,90,54,.25)"></span>
+      <div><div class="jua" style="font-size:26px;color:#0e5a36">나무를 심은 효과</div>
+        <div class="ev"><span class="num" style="font-size:60px" data-bind="trees"></span><span class="nk" style="font-size:23px;color:#0e5a36">그루</span></div></div>
+    </div>
+  </div>
+
+  <div class="a foot">
+    <span class="jua" style="font-size:26px;color:#7b7398">전기는 이렇게 만들어요</span>
+    <span class="jua step" style="background:#ffe08a">햇빛</span><span class="nk" style="font-size:24px;color:#b9afcf">→</span>
+    <span class="jua step" style="background:#bfe3ff">태양광 패널</span><span class="nk" style="font-size:24px;color:#b9afcf">→</span>
+    <span class="jua step" style="background:#bff0d4">교실의 전등·컴퓨터</span>
+  </div>
+  <div class="a pill clay" style="right:80px;top:971px;height:45px;padding:8px 22px;background:#fff;--c:#e5d9b8;--d:4px">
+    <span class="nk" style="font-size:24px;color:#5e5878" data-bind="contactShort"></span></div>
+</div>
+
+  </div>
+</section>
+
+<script>
+{
+  /* 화면 데이터 — 실제 연동 시 이 값만 API 응답으로 바꾸면 됩니다 */
+  const data = {
+    school: '논곡초등학교',
+    contact: '문의) 000-000-0000',
+    intro: '우리 학교는 2026.11.17일 개교한\n국립학교로서, 균형 잡힌 성장을 지향하는 학교입니다.\n학문 탐구와 더불어 마음을 닦는 인성 교육, 그리고 몸을 건강하게 기르는 체육 활동이 조화롭게 이루어지고 있습니다.\n본교는 과학 중점학교로서 기초 학력을\n넘어 탐구 중심 수업과 프로젝트형 과학\n활동을 활발히 운영하고 있습니다.',
+    irradiance: '000', moduleTemp: '00.0', trees: '000,000',
+    current: '00.0', capacity: '00.0', co2: '00.0', ratio: '00%', ratioValue: 45,
+    contactShort: '문의 000-000-0000',
+    metrics: [
+      { key: 'capacity', label: '설치 용량', unit: 'kW',  icon: 'bolt',           value: '00.0' },
+      { key: 'current',  label: '현재발전량', unit: 'kWh', icon: 'gear-bolt',      value: '00.0' },
+      { key: 'today',    label: '금일발전량', unit: 'kWh', icon: 'calendar-day',   value: '00.0' },
+      { key: 'monthly',  label: '월간발전량', unit: 'kWh', icon: 'calendar-month', value: '00.0' },
+      { key: 'total',    label: '누적발전량', unit: 'MWh', icon: 'chart-up',       value: '00.0' },
+      { key: 'co2',      label: 'CO₂ 저감량', unit: 'ton', icon: 'leaf',           value: '00.0' },
+    ],
+    steps: [
+      { n: 1, title: '햇빛',        desc: '태양에서\n빛에너지가 와요.',              img: 'step-sun' },
+      { n: 2, title: '태양광발전소', desc: '태양빛을 받아\n전기를 만들어요.',           img: 'step-plant' },
+      { n: 3, title: '학교 등 건물', desc: '만들어진 전기는 조명과\n컴퓨터 등에 사용해요.', img: 'step-school' },
+    ],
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  /* 공용 컴포넌트: Metric Row */
+  const metricRow = (m, size, style, tone) => {
+    const [lbl, val, unit] = size === 'L' ? ['label-l', 'number-l', 'label-xl'] : ['label-s', 'number-s', 'label-m'];
+    return `<div class="mr ${size} ${style} ${tone}">
+      <div class="ib"><img src="img/icon/${m.icon}.svg" alt=""></div>
+      <div class="lb"><span class="t ${lbl}">${esc(m.label)}</span><span class="t ${lbl}">:</span></div>
+      <div class="vb"><span class="t ${val} vt">${esc(m.value)}</span></div>
+      <span class="t ${unit} un">${esc(m.unit)}</span></div>`;
+  };
+  document.querySelectorAll('[data-rows]').forEach(el => {
+    const [size, style, tone] = el.dataset.rows.split(' ');
+    const [a, b] = (el.dataset.range || '0,6').split(',').map(Number);
+    el.innerHTML = data.metrics.slice(a, b).map(m => metricRow(m, size, style, tone)).join('');
+  });
+  /* 테마1은 "설 치 용 량"처럼 자간 표기 */
+  ['theme-1', 'theme-3'].forEach(id => { const t = document.querySelector(`#${id} .mr .lb .t`); if (t) t.textContent = '설 치 용 량'; });
+
+  document.getElementById('steps').innerHTML = data.steps.map((s, i) => `
+    <div class="a step" style="left:${228 + i * 509}px">
+      <div class="cardbg"></div>
+      <img class="il" src="img/${s.img}.png" alt="">
+      <div class="pill"><span class="num"><span class="t number-xs">${s.n}</span></span><span class="t label-s">${esc(s.title)}</span></div>
+      <p class="desc body" style="line-height:1.2;color:var(--text-dark)">${esc(s.desc)}</p>
+    </div>`).join('');
+
+  /* 테마4 지표 카드 (proposal-d/metric-card) */
+  const t4cards = [
+    { label: '오늘 만든 전기',     key: 'today',   unit: 'kWh', img: 'd-icon-today', c: '#ffc94a', lc: '#7a4a00', uc: '#e0a100' },
+    { label: '이번 달 만든 전기',  key: 'monthly', unit: 'kWh', img: 'd-icon-month', c: '#6fb6ff', lc: '#1f4f9a', uc: '#3d8be8' },
+    { label: '지금까지 만든 전기', key: 'total',   unit: 'MWh', img: 'd-icon-total', c: '#ff9c88', lc: '#9a3420', uc: '#f0745a' },
+  ];
+  const mv = k => (data.metrics.find(m => m.key === k) || {}).value || '';
+  document.getElementById('t4-cards').innerHTML = t4cards.map((c, i) => `
+    <div class="a mc" style="left:${836 + i * 344}px;--c:${c.c}">
+      <div class="face"></div><img src="img/${c.img}.png" alt="">
+      <span class="lb jua" style="color:${c.lc}">${esc(c.label)}</span>
+      <div class="vr"><span class="num" style="font-size:88px">${esc(mv(c.key))}</span><span class="nk" style="font-size:30px;color:${c.uc}">${esc(c.unit)}</span></div>
+    </div>`).join('');
+  document.getElementById('t4-bar').style.width = data.ratioValue + '%';
+  const now = new Date();
+  document.getElementById('t4-time').textContent = now.toTimeString().slice(0, 5);
+  document.getElementById('t4-date').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})`;
+
+  document.querySelectorAll('[data-bind]').forEach(el => { el.textContent = data[el.dataset.bind]; });
+
+  /* 라우팅 · 화면 맞춤 */
+  const home = document.getElementById('home'), view = document.getElementById('view'), fit = document.getElementById('fit');
+  const stages = [...document.querySelectorAll('.stage')];
+  const scale = () => {
+    const s = Math.min(fit.clientWidth / 1920, fit.clientHeight / 1080);
+    stages.forEach(st => { st.style.transform = `translate(-50%,-50%) scale(${s})`; });
+  };
+  const show = () => {
+    const k = location.hash.slice(1);
+    const on = stages.some(s => s.id === k);
+    home.hidden = on; view.classList.toggle('on', on);
+    stages.forEach(s => s.classList.toggle('on', s.id === k));
+    document.querySelectorAll('.bar [data-go]').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === k)));
+    if (on) scale();
+  };
+  const goHome = () => { history.pushState('', '', location.pathname + location.search); show(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    if (b.dataset.go) location.hash = b.dataset.go; else goHome();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && location.hash) goHome(); });
+  const ro = new ResizeObserver(scale); ro.observe(fit);
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
