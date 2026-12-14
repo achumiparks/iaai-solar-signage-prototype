@@ -43,7 +43,8 @@ body{background:#fff;color:var(--ui-ink);font-family:"Noto Sans KR",system-ui,sa
 <style>
 #home{min-height:100%;display:grid;place-items:center;padding:32px 16px}
 #home h1{font-size:28px;font-weight:700;text-align:center;margin-bottom:32px}
-.btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin:0 auto}
+
 .btns button,.bar button{font:inherit;font-weight:700;color:var(--ui-ink);background:#fff;border:1.5px solid var(--ui-line);cursor:pointer}
 .btns button{font-size:18px;min-width:180px;min-height:64px;padding:0 28px;border-radius:14px}
 .btns button:hover{border-color:#1a5bc0;color:#1a5bc0}
@@ -54,7 +55,9 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     <h1>태양광발전현황</h1>
     <div class="btns">
       <button data-go="theme-1">테마1</button>
+      <button data-go="theme-1-bright">테마1 (밝은 버전)</button>
       <button data-go="theme-2">테마2</button>
+      <button data-go="theme-2-bright">테마2 (밝은 버전)</button>
       <button data-go="theme-3">테마3</button>
       <button data-go="theme-4">테마4</button>
     </div>
@@ -65,7 +68,7 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 <style>
 #view{position:fixed;inset:0;background:#0b0d12;display:none;flex-direction:column}
 #view.on{display:flex}
-.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid var(--ui-line)}
+.bar{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--ui-line)}
 .bar button{font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border-width:1px}
 .bar button[aria-current=true]{background:var(--ui-ink);color:#fff;border-color:var(--ui-ink)}
 .bar .sp{flex:1}
@@ -80,7 +83,9 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     <button data-go="">← 메인</button>
     <span class="sp"></span>
     <button data-go="theme-1">테마1</button>
+    <button data-go="theme-1-bright">테마1 밝게</button>
     <button data-go="theme-2">테마2</button>
+    <button data-go="theme-2-bright">테마2 밝게</button>
     <button data-go="theme-3">테마3</button>
     <button data-go="theme-4">테마4</button>
   </div>
@@ -122,6 +127,52 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 /* Tone green (Thema-03) */
 .mr.green .ib{background:linear-gradient(180deg,#75C316,#349308 58%,#1F6706);border:.6px solid rgba(232,255,207,.6)}
 .mr.green .vb{background:linear-gradient(180deg,#508953,#255F12 18%,#17490A 70%,#0B3506) padding-box,linear-gradient(180deg,#A7BC91,#6C8A62 42%,#92AD82) border-box}
+</style>
+
+<style>
+#theme-1-bright .hd{left:0;top:0;width:1920px;height:168px;background:linear-gradient(180deg,rgba(5,26,73,.85),rgba(4,39,100,.35));backdrop-filter:blur(40px)}
+#theme-1-bright .glowline{left:0;top:162px;width:1920px;height:6px;background:linear-gradient(90deg,rgba(111,195,255,0),#6FC3FF 20%,#fff 50%,#6FC3FF 80%,rgba(111,195,255,0));box-shadow:0 0 12px #6FC3FF}
+#theme-1-bright .title{left:180px;top:28px}
+#theme-1-bright .title span{display:block}
+#theme-1-bright .title .bk{color:#0A2350;-webkit-text-stroke:4px #0A2350;filter:drop-shadow(0 5px 0 rgba(7,26,69,.95)) drop-shadow(0 9px 7px rgba(0,8,20,.5))}
+#theme-1-bright .title .fr{position:absolute;inset:0;color:transparent;background:linear-gradient(180deg,#fff 0%,#F3F9FF 48%,#D4EAFF 52%,#9FCBF5 100%);-webkit-background-clip:text;background-clip:text}
+#theme-1-bright .school{left:1351px;top:29px;width:517px;height:104px;display:flex;align-items:center;gap:24px;padding-left:40px;border-radius:30px;
+  background:linear-gradient(180deg,#fff,#DCE9F7);border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,30,90,.35)}
+#theme-1-bright .panel{left:52px;top:208px;width:1090px;height:790px;padding:34px 0 0 52px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(235,246,255,.82),rgba(205,230,250,.72));border:3px solid rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 2px rgba(111,195,255,.45),0 0 30px rgba(111,195,255,.5),inset 0 0 40px rgba(255,255,255,.4)}
+#theme-1-bright .sensor{top:208px;width:270px;height:352px;padding:20px 16px;border-radius:30px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
+  background:radial-gradient(90% 125% at 0% 0%,rgba(255,255,255,.45),rgba(191,231,255,.22) 40%,rgba(111,195,255,.06) 75%,rgba(111,195,255,0)),
+             linear-gradient(135deg,rgba(159,219,255,.28),rgba(111,195,255,.07) 35%,rgba(111,195,255,0) 60%),linear-gradient(180deg,#1C5FC4,#0B2E6B);
+  border:3px solid #a8dcff;border-color:#DDF2FF #5FA8E8 #3B7FD0 #A8DCFF;
+  box-shadow:-2px -2px 16px rgba(127,212,255,.45),0 0 16px rgba(79,184,255,.35),inset 2px 2px 6px rgba(230,246,255,.3)}
+#theme-1-bright .sensor .ic{width:100px;height:100px;object-fit:contain}
+#theme-1-bright .sensor .vb{width:232px;height:80px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#1D529F,#0F3A7E 45%,#0A2A5E);
+  border:2.5px solid #A8E0FF;box-shadow:0 0 12px 2px #6FD0FF,0 0 30px 3px rgba(79,184,255,.55),inset 0 0 14px rgba(138,216,255,.7),inset 0 3px 2px rgba(255,255,255,.6)}
+#theme-1-bright .sensor .vb span{text-shadow:0 0 6px rgba(191,230,255,.55)}
+#theme-1-bright .contact{left:1304px;top:912px;width:560px;height:86px;border-radius:43px;display:flex;align-items:center;gap:18px;padding-left:58px;
+  background:linear-gradient(180deg,#0F2A40,#06141F);border:3px solid var(--gold);box-shadow:0 0 14px rgba(242,194,48,.5);color:#fff}
+
+.bluebar{background:linear-gradient(180deg,#61CFFF 0%,#196BB2 12%,#063D7D 41%,#052F66 86%,#0963A2 100%);border:2.5px solid rgba(243,251,255,.95);box-shadow:0 .6px 12px rgba(119,231,255,.55);color:#fff}
+#theme-2-bright .photo{left:40px;top:140px;width:861px;height:320px;border-radius:29px;border:3.7px solid #fff;object-fit:cover;box-shadow:0 4px 12px rgba(16,82,137,.25)}
+#theme-2-bright .intro{left:933px;top:40px;width:947px;height:420px;border-radius:28px;border:3px solid rgba(255,255,255,.96);
+  background:linear-gradient(180deg,rgba(246,252,255,.97),rgba(228,244,255,.94) 65%,rgba(208,235,251,.94));padding:40px 43px}
+#theme-2-bright .intro p{white-space:pre-line;line-height:1.2;color:var(--text-dark)}
+#theme-2-bright .hl{background:linear-gradient(180deg,#FAF5A8,#F3E77A);-webkit-background-clip:text;background-clip:text;color:transparent}
+#theme-2-bright .mp{left:350px;top:594px;width:1512px;height:340px;border-radius:38px;background:rgba(184,224,250,.84);border:2.5px solid rgba(243,253,255,.95);box-shadow:0 5.6px 18px rgba(16,82,137,.25)}
+#theme-2-bright .col{display:flex;flex-direction:column;gap:12px}
+</style>
+<!-- ===== 밝은 버전 (업체 요청 2026-12-14) : .bright 수정자 ===== -->
+<style>
+.bright .mr .vb{background:linear-gradient(180deg,#3F86E6,#2A70D6 45%,#1F5FC4) padding-box,linear-gradient(180deg,#fff,#A8E0FF 35%,#5BBEFF) border-box}
+.bright .mr .ib{background:linear-gradient(180deg,#4C93EE,#1F5FC4)}
+#theme-1-bright .hd{background:linear-gradient(180deg,rgba(31,95,196,.72),rgba(79,163,240,.22))}
+#theme-1-bright .panel{background:linear-gradient(180deg,rgba(244,250,255,.92),rgba(226,241,253,.86))}
+#theme-1-bright .sensor{background:radial-gradient(90% 125% at 0% 0%,rgba(255,255,255,.45),rgba(191,231,255,.22) 40%,rgba(111,195,255,.06) 75%,rgba(111,195,255,0)),linear-gradient(135deg,rgba(159,219,255,.28),rgba(111,195,255,.07) 35%,rgba(111,195,255,0) 60%),linear-gradient(180deg,#3D8BEA,#1F5FC4)}
+#theme-1-bright .sensor .vb{background:linear-gradient(180deg,#3F86E6,#2A70D6 45%,#1F5FC4)}
+#theme-1-bright .contact{background:linear-gradient(180deg,#2A70D6,#1A4FA8)}
+#theme-2-bright .bluebar{background:linear-gradient(180deg,#9BE3FF 0%,#4A9BE6 12%,#2A72D2 41%,#1F64C2 86%,#3A8EE0 100%)}
+#theme-2-bright .mp{background:rgba(217,239,255,.9)}
 </style>
 
 <!-- ===== Thema-01 ===== -->
@@ -403,6 +454,14 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
   const now = new Date();
   document.getElementById('t4-time').textContent = now.toTimeString().slice(0, 5);
   document.getElementById('t4-date').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})`;
+
+  /* 밝은 버전: 원본 화면을 복제하고 .bright 수정자 + 밝은 배경 적용 */
+  [['theme-1', 'img/bg1-bright.jpg'], ['theme-2', 'img/bg2-bright.jpg']].forEach(([id, bg]) => {
+    const src = document.getElementById(id), copy = src.cloneNode(true);
+    copy.id = id + '-bright'; copy.classList.add('bright'); copy.setAttribute('aria-label', src.getAttribute('aria-label').replace('화면', '밝은 버전 화면'));
+    copy.querySelector('img').src = bg;
+    src.after(copy);
+  });
 
   document.querySelectorAll('[data-bind]').forEach(el => { el.textContent = data[el.dataset.bind]; });
 
