@@ -55,7 +55,11 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     <h1>태양광발전현황</h1>
     <div class="btns">
       <button data-go="theme-1">화면 1</button>
+      <button data-go="theme-1-6">화면 1 (6개)</button>
+      <button data-go="theme-1-4">화면 1 (4개)</button>
       <button data-go="theme-2">화면 2</button>
+      <button data-go="theme-2-6">화면 2 (6개)</button>
+      <button data-go="theme-2-4">화면 2 (4개)</button>
       <button data-go="theme-3">화면 3</button>
       <button data-go="theme-4">화면 4</button>
     </div>
@@ -81,7 +85,11 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     <button data-go="">← 메인</button>
     <span class="sp"></span>
     <button data-go="theme-1">화면 1</button>
+    <button data-go="theme-1-6">화면 1 (6개)</button>
+    <button data-go="theme-1-4">화면 1 (4개)</button>
     <button data-go="theme-2">화면 2</button>
+    <button data-go="theme-2-6">화면 2 (6개)</button>
+    <button data-go="theme-2-4">화면 2 (4개)</button>
     <button data-go="theme-3">화면 3</button>
     <button data-go="theme-4">화면 4</button>
   </div>
@@ -128,30 +136,30 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 
 <!-- ===== Thema-01 ===== -->
 <style>
-#theme-1 .hd{left:0;top:0;width:1920px;height:168px;background:linear-gradient(180deg,rgba(5,26,73,.85),rgba(4,39,100,.35));backdrop-filter:blur(40px)}
-#theme-1 .glowline{left:0;top:162px;width:1920px;height:6px;background:linear-gradient(90deg,rgba(111,195,255,0),#6FC3FF 20%,#fff 50%,#6FC3FF 80%,rgba(111,195,255,0));box-shadow:0 0 12px #6FC3FF}
-#theme-1 .title{left:180px;top:28px}
-#theme-1 .title span{display:block}
-#theme-1 .title .bk{color:#0A2350;-webkit-text-stroke:4px #0A2350;filter:drop-shadow(0 5px 0 rgba(7,26,69,.95)) drop-shadow(0 9px 7px rgba(0,8,20,.5))}
-#theme-1 .title .fr{position:absolute;inset:0;color:transparent;background:linear-gradient(180deg,#fff 0%,#F3F9FF 48%,#D4EAFF 52%,#9FCBF5 100%);-webkit-background-clip:text;background-clip:text}
-#theme-1 .school{left:1351px;top:29px;width:517px;height:104px;display:flex;align-items:center;gap:24px;padding-left:40px;border-radius:30px;
+.t1 .hd{left:0;top:0;width:1920px;height:168px;background:linear-gradient(180deg,rgba(5,26,73,.85),rgba(4,39,100,.35));backdrop-filter:blur(40px)}
+.t1 .glowline{left:0;top:162px;width:1920px;height:6px;background:linear-gradient(90deg,rgba(111,195,255,0),#6FC3FF 20%,#fff 50%,#6FC3FF 80%,rgba(111,195,255,0));box-shadow:0 0 12px #6FC3FF}
+.t1 .title{left:180px;top:28px}
+.t1 .title span{display:block}
+.t1 .title .bk{color:#0A2350;-webkit-text-stroke:4px #0A2350;filter:drop-shadow(0 5px 0 rgba(7,26,69,.95)) drop-shadow(0 9px 7px rgba(0,8,20,.5))}
+.t1 .title .fr{position:absolute;inset:0;color:transparent;background:linear-gradient(180deg,#fff 0%,#F3F9FF 48%,#D4EAFF 52%,#9FCBF5 100%);-webkit-background-clip:text;background-clip:text}
+.t1 .school{left:1351px;top:29px;width:517px;height:104px;display:flex;align-items:center;gap:24px;padding-left:40px;border-radius:30px;
   background:linear-gradient(180deg,#fff,#DCE9F7);border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,30,90,.35)}
-#theme-1 .panel{left:52px;top:208px;width:1090px;height:790px;padding:34px 0 0 52px;border-radius:30px;
+.t1 .panel{left:52px;top:208px;width:1090px;height:790px;padding:34px 0 0 52px;border-radius:30px;
   background:linear-gradient(180deg,rgba(235,246,255,.82),rgba(205,230,250,.72));border:3px solid rgba(255,255,255,.85);backdrop-filter:blur(6px);
   box-shadow:0 0 0 2px rgba(111,195,255,.45),0 0 30px rgba(111,195,255,.5),inset 0 0 40px rgba(255,255,255,.4)}
-#theme-1 .sensor{top:208px;width:270px;height:352px;padding:20px 16px;border-radius:30px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
+.t1 .sensor{top:208px;width:270px;height:352px;padding:20px 16px;border-radius:30px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
   background:radial-gradient(90% 125% at 0% 0%,rgba(255,255,255,.45),rgba(191,231,255,.22) 40%,rgba(111,195,255,.06) 75%,rgba(111,195,255,0)),
              linear-gradient(135deg,rgba(159,219,255,.28),rgba(111,195,255,.07) 35%,rgba(111,195,255,0) 60%),linear-gradient(180deg,#1C5FC4,#0B2E6B);
   border:3px solid #a8dcff;border-color:#DDF2FF #5FA8E8 #3B7FD0 #A8DCFF;
   box-shadow:-2px -2px 16px rgba(127,212,255,.45),0 0 16px rgba(79,184,255,.35),inset 2px 2px 6px rgba(230,246,255,.3)}
-#theme-1 .sensor .ic{width:100px;height:100px;object-fit:contain}
-#theme-1 .sensor .vb{width:232px;height:80px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#1D529F,#0F3A7E 45%,#0A2A5E);
+.t1 .sensor .ic{width:100px;height:100px;object-fit:contain}
+.t1 .sensor .vb{width:232px;height:80px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#1D529F,#0F3A7E 45%,#0A2A5E);
   border:2.5px solid #A8E0FF;box-shadow:0 0 12px 2px #6FD0FF,0 0 30px 3px rgba(79,184,255,.55),inset 0 0 14px rgba(138,216,255,.7),inset 0 3px 2px rgba(255,255,255,.6)}
-#theme-1 .sensor .vb span{text-shadow:0 0 6px rgba(191,230,255,.55)}
-#theme-1 .contact{left:1304px;top:912px;width:560px;height:86px;border-radius:43px;display:flex;align-items:center;gap:18px;padding-left:58px;
+.t1 .sensor .vb span{text-shadow:0 0 6px rgba(191,230,255,.55)}
+.t1 .contact{left:1304px;top:912px;width:560px;height:86px;border-radius:43px;display:flex;align-items:center;gap:18px;padding-left:58px;
   background:linear-gradient(180deg,#0F2A40,#06141F);border:3px solid var(--gold);box-shadow:0 0 14px rgba(242,194,48,.5);color:#fff}
 </style>
-<div class="stage bright" id="theme-1" aria-label="화면 1">
+<div class="stage bright t1" id="theme-1" aria-label="화면 1">
   <img class="a" src="img/bg1-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover">
   <div class="a hd"></div>
   <div class="a glowline"></div>
@@ -168,15 +176,15 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 <!-- ===== Thema-02 ===== -->
 <style>
 .bluebar{background:linear-gradient(180deg,#61CFFF 0%,#196BB2 12%,#063D7D 41%,#052F66 86%,#0963A2 100%);border:2.5px solid rgba(243,251,255,.95);box-shadow:0 .6px 12px rgba(119,231,255,.55);color:#fff}
-#theme-2 .photo{left:40px;top:140px;width:861px;height:320px;border-radius:29px;border:3.7px solid #fff;object-fit:cover;box-shadow:0 4px 12px rgba(16,82,137,.25)}
-#theme-2 .intro{left:933px;top:40px;width:947px;height:420px;border-radius:28px;border:3px solid rgba(255,255,255,.96);
+.t2 .photo{left:40px;top:140px;width:861px;height:320px;border-radius:29px;border:3.7px solid #fff;object-fit:cover;box-shadow:0 4px 12px rgba(16,82,137,.25)}
+.t2 .intro{left:933px;top:40px;width:947px;height:420px;border-radius:28px;border:3px solid rgba(255,255,255,.96);
   background:linear-gradient(180deg,rgba(246,252,255,.97),rgba(228,244,255,.94) 65%,rgba(208,235,251,.94));padding:40px 43px}
-#theme-2 .intro p{white-space:pre-line;line-height:1.2;color:var(--text-dark)}
-#theme-2 .hl{background:linear-gradient(180deg,#FAF5A8,#F3E77A);-webkit-background-clip:text;background-clip:text;color:transparent}
-#theme-2 .mp{left:350px;top:594px;width:1512px;height:340px;border-radius:38px;background:rgba(184,224,250,.84);border:2.5px solid rgba(243,253,255,.95);box-shadow:0 5.6px 18px rgba(16,82,137,.25)}
-#theme-2 .col{display:flex;flex-direction:column;gap:12px}
+.t2 .intro p{white-space:pre-line;line-height:1.2;color:var(--text-dark)}
+.t2 .hl{background:linear-gradient(180deg,#FAF5A8,#F3E77A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t2 .mp{left:350px;top:594px;width:1512px;height:340px;border-radius:38px;background:rgba(184,224,250,.84);border:2.5px solid rgba(243,253,255,.95);box-shadow:0 5.6px 18px rgba(16,82,137,.25)}
+.t2 .col{display:flex;flex-direction:column;gap:12px}
 </style>
-<div class="stage bright" id="theme-2" aria-label="화면 2">
+<div class="stage bright t2" id="theme-2" aria-label="화면 2">
   <img class="a" src="img/bg2-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
   <div class="a bluebar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
     <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span></div>
@@ -193,17 +201,101 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     <img src="img/icon/phone.svg" alt="" width="42" height="42"><span class="t label-m" data-bind="contact"></span></div>
 </div>
 
+
+<!-- ===== 화면 1 · 2 — 설비용량 제목 표기 + 지표 6개 / 4개 (Figma 「00-1」 섹션) =====
+     설치 용량은 고정값이라 지표에서 빼고 제목 옆 "(설비용량 00.0kW)"로 표시합니다.
+     지표 구성은 data-keys 로 정합니다. 6개: 현재·금일·월간·누적·CO₂·나무 / 4개: 현재·금일·월간·누적 -->
+<style>
+.cap{white-space:nowrap}
+.t1 .cap{left:755px;top:50px;font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1.2}
+.t1 .cap span{display:block}
+.t1 .cap .bk{color:#0A2350;-webkit-text-stroke:3px #0A2350;filter:drop-shadow(0 3px 0 rgba(7,26,69,.95)) drop-shadow(0 6px 5px rgba(0,8,20,.5))}
+.t1 .cap .fr{position:absolute;inset:0;color:transparent;background:linear-gradient(180deg,#fff 0%,#F3F9FF 48%,#D4EAFF 52%,#9FCBF5 100%);-webkit-background-clip:text;background-clip:text}
+.t2 .cap{margin-left:-11px;font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1.2;color:#fff;align-self:center}
+/* 화면 1 변형: 값 상자 안쪽 여백 24px (5자리 "00,000" 수용) */
+.t1v .mr.L .vb{padding:0 24px}
+.t1v .panel{top:208px;padding-top:35px}
+.t1.r6 .panel{height:810px}
+.t1.r4 .panel{height:688px}
+.t1.r4 .mr.L{height:156px;padding:0}
+.t1.r4 .mr.L:last-child{height:152px}
+/* 화면 2 변형 */
+.t2v .col{top:628px;gap:12.5px}
+.t2.r4 .mp{height:302px}
+.t2.r4 .mr.card{height:111px}
+</style>
+<div class="stage bright t1 t1v r6" id="theme-1-6" aria-label="화면 1 · 지표 6개">
+  <img class="a" src="img/bg1-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+  <div class="a hd"></div>
+  <div class="a glowline"></div>
+  <img class="a" src="img/logo.png" alt="" style="left:52px;top:31px;width:100px;height:100px">
+  <div class="a t heading-xl title" aria-label="태양광발전현황"><span class="bk" aria-hidden="true">태양광발전현황</span><span class="fr" aria-hidden="true">태양광발전현황</span></div>
+  <div class="a cap" data-cap><span class="bk" aria-hidden="true"></span><span class="fr" aria-hidden="true"></span></div>
+  <div class="a school"><img src="img/icon/clover.svg" alt="" width="80" height="85"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a panel" data-rows="L divider blue" data-keys="current,today,monthly,total,co2,trees"></div>
+  <div class="a sensor" style="left:1304px"><img class="ic" src="img/icon/sun.svg" alt=""><span class="t label-m">일사량</span><div class="vb"><span class="t number-m" data-bind="irradiance"></span></div><span class="t label-m">W/m²</span></div>
+  <div class="a sensor" style="left:1594px"><img class="ic" src="img/icon/thermometer.svg" alt=""><span class="t label-m">모듈온도</span><div class="vb"><span class="t number-m" data-bind="moduleTemp"></span></div><span class="t label-m">°C</span></div>
+  <img class="a" src="img/mascot.png" alt="" style="left:1520px;top:588px;width:344px;height:384px;object-fit:contain;z-index:1">
+  <div class="a contact" style="z-index:2"><img src="img/icon/phone.svg" alt="" width="56" height="56"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+<div class="stage bright t1 t1v r4" id="theme-1-4" aria-label="화면 1 · 지표 4개">
+  <img class="a" src="img/bg1-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+  <div class="a hd"></div>
+  <div class="a glowline"></div>
+  <img class="a" src="img/logo.png" alt="" style="left:52px;top:31px;width:100px;height:100px">
+  <div class="a t heading-xl title" aria-label="태양광발전현황"><span class="bk" aria-hidden="true">태양광발전현황</span><span class="fr" aria-hidden="true">태양광발전현황</span></div>
+  <div class="a cap" data-cap><span class="bk" aria-hidden="true"></span><span class="fr" aria-hidden="true"></span></div>
+  <div class="a school"><img src="img/icon/clover.svg" alt="" width="80" height="85"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a panel" data-rows="L divider blue" data-keys="current,today,monthly,total"></div>
+  <div class="a sensor" style="left:1304px"><img class="ic" src="img/icon/sun.svg" alt=""><span class="t label-m">일사량</span><div class="vb"><span class="t number-m" data-bind="irradiance"></span></div><span class="t label-m">W/m²</span></div>
+  <div class="a sensor" style="left:1594px"><img class="ic" src="img/icon/thermometer.svg" alt=""><span class="t label-m">모듈온도</span><div class="vb"><span class="t number-m" data-bind="moduleTemp"></span></div><span class="t label-m">°C</span></div>
+  <img class="a" src="img/mascot.png" alt="" style="left:1520px;top:588px;width:344px;height:384px;object-fit:contain;z-index:1">
+  <div class="a contact" style="z-index:2"><img src="img/icon/phone.svg" alt="" width="56" height="56"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+<div class="stage bright t2 t2v r6" id="theme-2-6" aria-label="화면 2 · 지표 6개">
+  <img class="a" src="img/bg2-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
+  <div class="a bluebar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
+    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span></div>
+  <img class="a photo" src="img/campus.jpg" alt="학교 전경">
+  <div class="a intro"><p class="label-s" data-bind="intro"></p></div>
+  <div class="a bluebar" style="left:238px;top:482px;width:1444px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:31px">
+    <img src="img/logo.png" alt="" width="84" height="84"><span class="t heading-m">우리 시설에 설치된 <span class="hl">태양광발전현황</span></span><span class="cap" data-cap></span></div>
+  <img class="a" src="img/kids.png" alt="" style="left:58px;top:594px;width:252px;height:359px;object-fit:contain">
+  <div class="a mp"></div>
+  <div class="a col" data-rows="M card blue" data-keys="current,today,monthly" style="left:385px"></div>
+  <div class="a" style="left:1105px;top:628px;width:2px;height:267px;background:rgba(244,252,255,.9)"></div>
+  <div class="a col" data-rows="M card blue" data-keys="total,co2,trees" style="left:1127px"></div>
+  <div class="a bluebar" style="left:704px;top:975px;width:512px;height:65px;border-radius:33px;display:flex;align-items:center;justify-content:center;gap:20px">
+    <img src="img/icon/phone.svg" alt="" width="42" height="42"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+<div class="stage bright t2 t2v r4" id="theme-2-4" aria-label="화면 2 · 지표 4개">
+  <img class="a" src="img/bg2-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
+  <div class="a bluebar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
+    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span></div>
+  <img class="a photo" src="img/campus.jpg" alt="학교 전경">
+  <div class="a intro"><p class="label-s" data-bind="intro"></p></div>
+  <div class="a bluebar" style="left:238px;top:482px;width:1444px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:31px">
+    <img src="img/logo.png" alt="" width="84" height="84"><span class="t heading-m">우리 시설에 설치된 <span class="hl">태양광발전현황</span></span><span class="cap" data-cap></span></div>
+  <img class="a" src="img/kids.png" alt="" style="left:58px;top:594px;width:252px;height:359px;object-fit:contain">
+  <div class="a mp"></div>
+  <div class="a col" data-rows="M card blue" data-keys="current,today" style="left:385px"></div>
+  <div class="a" style="left:1105px;top:628px;width:2px;height:234px;background:rgba(244,252,255,.9)"></div>
+  <div class="a col" data-rows="M card blue" data-keys="monthly,total" style="left:1127px"></div>
+  <div class="a bluebar" style="left:704px;top:975px;width:512px;height:65px;border-radius:33px;display:flex;align-items:center;justify-content:center;gap:20px">
+    <img src="img/icon/phone.svg" alt="" width="42" height="42"><span class="t label-m" data-bind="contact"></span></div>
+</div>
+
 <!-- ===== 확정 색상 (밝은 버전, 2026-12-14) ===== -->
 <style>
 .bright .mr .vb{background:linear-gradient(180deg,#3F86E6,#2A70D6 45%,#1F5FC4) padding-box,linear-gradient(180deg,#fff,#A8E0FF 35%,#5BBEFF) border-box}
 .bright .mr .ib{background:linear-gradient(180deg,#4C93EE,#1F5FC4)}
-#theme-1 .hd{background:linear-gradient(180deg,rgba(31,95,196,.72),rgba(79,163,240,.22))}
-#theme-1 .panel{background:linear-gradient(180deg,rgba(244,250,255,.92),rgba(226,241,253,.86))}
-#theme-1 .sensor{background:radial-gradient(90% 125% at 0% 0%,rgba(255,255,255,.45),rgba(191,231,255,.22) 40%,rgba(111,195,255,.06) 75%,rgba(111,195,255,0)),linear-gradient(135deg,rgba(159,219,255,.28),rgba(111,195,255,.07) 35%,rgba(111,195,255,0) 60%),linear-gradient(180deg,#3D8BEA,#1F5FC4)}
-#theme-1 .sensor .vb{background:linear-gradient(180deg,#3F86E6,#2A70D6 45%,#1F5FC4)}
-#theme-1 .contact{background:linear-gradient(180deg,#2A70D6,#1A4FA8)}
-#theme-2 .bluebar{background:linear-gradient(180deg,#9BE3FF 0%,#4A9BE6 12%,#2A72D2 41%,#1F64C2 86%,#3A8EE0 100%)}
-#theme-2 .mp{background:rgba(217,239,255,.9)}
+.t1 .hd{background:linear-gradient(180deg,rgba(31,95,196,.72),rgba(79,163,240,.22))}
+.t1 .panel{background:linear-gradient(180deg,rgba(244,250,255,.92),rgba(226,241,253,.86))}
+.t1 .sensor{background:radial-gradient(90% 125% at 0% 0%,rgba(255,255,255,.45),rgba(191,231,255,.22) 40%,rgba(111,195,255,.06) 75%,rgba(111,195,255,0)),linear-gradient(135deg,rgba(159,219,255,.28),rgba(111,195,255,.07) 35%,rgba(111,195,255,0) 60%),linear-gradient(180deg,#3D8BEA,#1F5FC4)}
+.t1 .sensor .vb{background:linear-gradient(180deg,#3F86E6,#2A70D6 45%,#1F5FC4)}
+.t1 .contact{background:linear-gradient(180deg,#2A70D6,#1A4FA8)}
+.t2 .bluebar{background:linear-gradient(180deg,#9BE3FF 0%,#4A9BE6 12%,#2A72D2 41%,#1F64C2 86%,#3A8EE0 100%)}
+.t2 .mp{background:rgba(217,239,255,.9)}
 </style>
 
 <!-- ===== Thema-03 ===== -->
@@ -370,6 +462,7 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
       { key: 'monthly',  label: '월간발전량', unit: 'kWh', icon: 'calendar-month', value: '00.0' },
       { key: 'total',    label: '누적발전량', unit: 'MWh', icon: 'chart-up',       value: '00.0' },
       { key: 'co2',      label: 'CO₂ 저감량', unit: 'ton', icon: 'leaf',           value: '00.0' },
+      { key: 'trees',    label: '나무심는 효과', unit: '그루', icon: 'trees',         value: '00,000' }, /* 최대 5자리 (99,999) */
     ],
     steps: [
       { n: 1, title: '햇빛',        desc: '태양에서\n빛에너지가 와요.',              img: 'step-sun' },
@@ -390,8 +483,10 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
   };
   document.querySelectorAll('[data-rows]').forEach(el => {
     const [size, style, tone] = el.dataset.rows.split(' ');
-    const [a, b] = (el.dataset.range || '0,6').split(',').map(Number);
-    el.innerHTML = data.metrics.slice(a, b).map(m => metricRow(m, size, style, tone)).join('');
+    const list = el.dataset.keys
+      ? el.dataset.keys.split(',').map(k => data.metrics.find(m => m.key === k))
+      : data.metrics.slice(...(el.dataset.range || '0,6').split(',').map(Number));
+    el.innerHTML = list.map(m => metricRow(m, size, style, tone)).join('');
   });
   /* 테마1은 "설 치 용 량"처럼 자간 표기 */
   ['theme-1', 'theme-3'].forEach(id => { const t = document.querySelector(`#${id} .mr .lb .t`); if (t) t.textContent = '설 치 용 량'; });
@@ -431,6 +526,13 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
   document.getElementById('t4-date').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})`;
 
   document.querySelectorAll('[data-bind]').forEach(el => { el.textContent = data[el.dataset.bind]; });
+  /* 제목 옆 설비용량 (고정값) */
+  const capText = `(설비용량 ${data.capacity}kW)`;
+  document.querySelectorAll('[data-cap]').forEach(el => {
+    const parts = el.querySelectorAll('span');
+    if (parts.length) parts.forEach(p => { p.textContent = capText; }); else el.textContent = capText;
+    el.setAttribute('aria-label', capText);
+  });
 
   /* 라우팅 · 화면 맞춤 */
   const home = document.getElementById('home'), view = document.getElementById('view'), fit = document.getElementById('fit');
