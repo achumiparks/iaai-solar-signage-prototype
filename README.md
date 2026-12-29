@@ -3,18 +3,18 @@
 태양광 발전 현황을 보여 주는 디지털 사이니지 화면(1920×1080)의 최종 시안 웹 프로토타입입니다.
 메인 화면에서 버튼을 누르면 각 화면이 창 크기에 맞춰 열립니다.
 
-> 화면 1·2는 지표 6개/4개 버전으로 확정되었습니다(2026.12.14). 설치 용량이 지표에 들어 있던 예전 화면 1·2는 Figma 「이전 시안 · 보관 (개발 미사용)」 페이지에만 남아 있습니다.
+> 화면 1·2는 지표 6개/4개 버전으로 확정되었습니다(2026.12.14). 2026.12.29 화면 1~3에 날짜 · 시간을 추가했습니다. 설치 용량이 지표에 들어 있던 예전 화면 1·2는 Figma 「이전 시안 · 보관 (개발 미사용)」 페이지에만 남아 있습니다.
 
 ## 최종 화면 (개발 전달 대상)
 
 | 화면 | 코드 위치 | Figma 프레임 |
 |---|---|---|
-| 화면 1 (6개) · 설비용량 제목 표기 + 지표 6개 | `#theme-1-6` | [시안 6개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=139-398) |
-| 화면 1 (4개) · 설비용량 제목 표기 + 지표 4개 | `#theme-1-4` | [시안 4개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=138-1041) |
-| 화면 2 (6개) · 설비용량 제목 표기 + 지표 6개 | `#theme-2-6` | [시안 6개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=139-449) |
-| 화면 2 (4개) · 설비용량 제목 표기 + 지표 4개 | `#theme-2-4` | [시안 4개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=138-1070) |
-| 화면 3 · 발전 원리 + 나무 심는 효과 | `#theme-3` | [Thema-03](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=47-240) |
-| 화면 4 · 3D 클레이 대시보드 (초등) | `#theme-4` | [제안안 D](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=71-562) |
+| 화면 1 (6개) · 설비용량 제목 표기 + 지표 6개 | `#theme-1-6` | [시안 6개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=175-1277) |
+| 화면 1 (4개) · 설비용량 제목 표기 + 지표 4개 | `#theme-1-4` | [시안 4개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=175-1309) |
+| 화면 2 (6개) · 설비용량 제목 표기 + 지표 6개 | `#theme-2-6` | [시안 6개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=175-1341) |
+| 화면 2 (4개) · 설비용량 제목 표기 + 지표 4개 | `#theme-2-4` | [시안 4개](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=175-1375) |
+| 화면 3 · 발전 원리 + 나무 심는 효과 (제목: 태양광발전설비) | `#theme-3` | [Thema-03](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=175-1408) |
+| 화면 4 · 3D 클레이 대시보드 (초등) | `#theme-4` | [제안안 D](https://www.figma.com/design/NU91BiOUy8IZJBDmbId9px/?node-id=175-1481) |
 
 Figma 파일에서는 **「최종 시안 · 개발 전달」** 페이지의 `00 최종 시안 · 개발 전달` 섹션에 위 여섯 화면이 모여 있고, 왼쪽의 「개발 전달 안내」 프레임에 데이터 항목과 규칙이 정리되어 있습니다.
 같은 페이지의 `02 UI 컴포넌트`, `03 아이콘`, `04 이미지`, `05 화면 4 전용 이미지 · 컴포넌트`가 개발에 쓰는 리소스입니다.
@@ -34,6 +34,12 @@ Figma 파일에서는 **「최종 시안 · 개발 전달」** 페이지의 `00 
 - 나무심는 효과는 최대 5자리(99,999 그루)까지 표시합니다.
 
 `index.html`에서는 지표 영역의 `data-keys` 속성으로 어떤 지표를 어떤 순서로 보여 줄지 정합니다.
+
+## 날짜 · 시간 (2026.12.29 확정)
+- 위치: 화면 1 머리 부분 학교 배지 왼쪽 / 화면 2 학교명 바 오른쪽 / 화면 3 오른쪽 위 배지 / 화면 4 오른쪽 위 날씨 바
+- 형식: `12월 12일 (토)` · `14:30`. 날짜는 Signage/Body(30px), 시간은 Signage/Number XS(40px)
+- 프로토타입은 기기 시각으로 1초마다 갱신합니다(`data-clock` 속성). 숫자 폭을 고정(`tabular-nums`)해 시간이 바뀔 때 흔들리지 않게 했습니다.
+- 학교명은 6자 기준 디자인입니다. 더 길면 화면 1 · 2에서 시계와 겹치므로 글자 크기 축소 등 처리가 필요합니다.
 
 ## 데이터
 화면의 값(학교명, 발전량, 센서 값, 문의 번호 등)은 `index.html` 아래쪽 `data` 객체에서 채웁니다.

@@ -190,6 +190,25 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 .t2v .col{top:628px;gap:12.5px}
 .t2.r4 .mp{height:302px}
 .t2.r4 .mr.card{height:111px}
+/* 날짜 · 시간 (2026.12.29 확정: 화면1 머리 부분 / 화면2 학교명 바 / 화면3 오른쪽 위 배지)
+   날짜 = Signage/Body(30 Bold), 시간 = Signage/Number XS(40 Black). 숫자 폭 고정으로 매분 흔들림 방지 */
+.clk{display:flex;flex-direction:column;align-items:flex-end;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clk .cd{font-size:30px;font-weight:700;line-height:1.2}
+.clk .ct{font-size:40px;font-weight:900;line-height:1.2}
+.t1 .clk{right:549px;top:41px;text-shadow:0 2px 4px rgba(7,26,69,.55)}
+.t1 .clk .cd{opacity:.92}
+.t1 .clk .ct{margin-top:-4px}
+.t1v .school{left:1391px;width:477px;padding:0 20px;justify-content:center}
+.t2 .clk{position:absolute;right:28px;top:3px}
+.t2 .clk .cd{opacity:.9}
+.t2 .clk .ct{margin-top:-6px}
+.t2v .bluebar.schoolbar{padding:0 238px 0 20px}
+#theme-3 .clk{right:40px;top:30px;height:80px;flex-direction:row;align-items:baseline;justify-content:center;gap:16px;padding:0 30px;border-radius:40px;
+  line-height:80px;border:2px solid transparent;
+  background:linear-gradient(180deg,rgba(112,174,60,.88) 0%,rgba(40,103,12,.88) 12%,rgba(21,79,8,.88) 62%,rgba(11,55,6,.88) 92%,rgba(56,124,37,.88) 100%) padding-box,
+             linear-gradient(180deg,rgba(255,255,255,.96),rgba(208,247,172,.7) 50%,rgba(164,230,207,.76)) border-box;box-shadow:0 4px 10px rgba(10,51,8,.25)}
+#theme-3 .clk .cd{opacity:.85;line-height:80px}
+#theme-3 .clk .ct{line-height:80px}
 </style>
 <div class="stage bright t1 t1v r6" id="theme-1-6" aria-label="화면 1 · 지표 6개">
   <img class="a" src="img/bg1-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover">
@@ -199,6 +218,7 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
   <div class="a t heading-xl title" aria-label="태양광발전현황"><span class="bk" aria-hidden="true">태양광발전현황</span><span class="fr" aria-hidden="true">태양광발전현황</span></div>
   <div class="a cap" data-cap><span class="bk" aria-hidden="true"></span><span class="fr" aria-hidden="true"></span></div>
   <div class="a school"><img src="img/icon/clover.svg" alt="" width="80" height="85"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a clk" aria-label="현재 날짜와 시간"><span class="cd" data-clock="date"></span><span class="ct" data-clock="time"></span></div>
   <div class="a panel" data-rows="L divider blue" data-keys="current,today,monthly,total,co2,trees"></div>
   <div class="a sensor" style="left:1304px"><img class="ic" src="img/icon/sun.svg" alt=""><span class="t label-m">일사량</span><div class="vb"><span class="t number-m" data-bind="irradiance"></span></div><span class="t label-m">W/m²</span></div>
   <div class="a sensor" style="left:1594px"><img class="ic" src="img/icon/thermometer.svg" alt=""><span class="t label-m">모듈온도</span><div class="vb"><span class="t number-m" data-bind="moduleTemp"></span></div><span class="t label-m">°C</span></div>
@@ -213,6 +233,7 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
   <div class="a t heading-xl title" aria-label="태양광발전현황"><span class="bk" aria-hidden="true">태양광발전현황</span><span class="fr" aria-hidden="true">태양광발전현황</span></div>
   <div class="a cap" data-cap><span class="bk" aria-hidden="true"></span><span class="fr" aria-hidden="true"></span></div>
   <div class="a school"><img src="img/icon/clover.svg" alt="" width="80" height="85"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a clk" aria-label="현재 날짜와 시간"><span class="cd" data-clock="date"></span><span class="ct" data-clock="time"></span></div>
   <div class="a panel" data-rows="L divider blue" data-keys="current,today,monthly,total"></div>
   <div class="a sensor" style="left:1304px"><img class="ic" src="img/icon/sun.svg" alt=""><span class="t label-m">일사량</span><div class="vb"><span class="t number-m" data-bind="irradiance"></span></div><span class="t label-m">W/m²</span></div>
   <div class="a sensor" style="left:1594px"><img class="ic" src="img/icon/thermometer.svg" alt=""><span class="t label-m">모듈온도</span><div class="vb"><span class="t number-m" data-bind="moduleTemp"></span></div><span class="t label-m">°C</span></div>
@@ -221,8 +242,9 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 </div>
 <div class="stage bright t2 t2v r6" id="theme-2-6" aria-label="화면 2 · 지표 6개">
   <img class="a" src="img/bg2-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
-  <div class="a bluebar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
-    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a bluebar schoolbar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
+    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span>
+    <div class="clk" aria-label="현재 날짜와 시간"><span class="cd" data-clock="date"></span><span class="ct" data-clock="time"></span></div></div>
   <img class="a photo" src="img/campus.jpg" alt="학교 전경">
   <div class="a intro"><p class="label-s" data-bind="intro"></p></div>
   <div class="a bluebar" style="left:238px;top:482px;width:1444px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:31px">
@@ -237,8 +259,9 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
 </div>
 <div class="stage bright t2 t2v r4" id="theme-2-4" aria-label="화면 2 · 지표 4개">
   <img class="a" src="img/bg2-bright.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px">
-  <div class="a bluebar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
-    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a bluebar schoolbar" style="left:40px;top:40px;width:861px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:21px">
+    <img src="img/icon/clover.svg" alt="" width="73" height="78"><span class="t heading-m" data-bind="school"></span>
+    <div class="clk" aria-label="현재 날짜와 시간"><span class="cd" data-clock="date"></span><span class="ct" data-clock="time"></span></div></div>
   <img class="a photo" src="img/campus.jpg" alt="학교 전경">
   <div class="a intro"><p class="label-s" data-bind="intro"></p></div>
   <div class="a bluebar" style="left:238px;top:482px;width:1444px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:31px">
@@ -290,9 +313,10 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
   <img class="a" src="img/balloons.png" alt="" style="left:1748px;top:231px;width:130px;height:350px">
   <div class="a greenbar" style="left:632px;top:19px;width:656px;height:102px;border-radius:51px;display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 5px 9px rgba(18,50,19,.38)">
     <img src="img/icon/clover.svg" alt="" width="76" height="81"><span class="t heading-m" data-bind="school"></span></div>
+  <div class="a clk" aria-label="현재 날짜와 시간"><span class="cd" data-clock="date"></span><span class="ct" data-clock="time"></span></div>
   <div class="a t heading-l lead" style="left:263px">우리 시설에는</div>
   <div class="a greenbar" style="left:656px;top:141px;width:474px;height:90px;border-radius:24px;display:grid;place-items:center;box-shadow:0 5px 8px rgba(22,55,8,.38)">
-    <span class="t heading-l" style="color:#FFF172">태양광발전장치</span></div>
+    <span class="t heading-l" style="color:#FFF172">태양광발전설비</span></div>
   <div class="a t heading-l lead" style="left:1144px">가 설치되어 있어요</div>
   <div id="steps"></div>
   <img class="a" src="img/icon/arrow.svg" alt="" style="left:680px;top:348px;width:50px;height:77px">
@@ -419,7 +443,7 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     school: '논곡초등학교',
     contact: '문의) 000-000-0000',
     intro: '우리 학교는 2026.11.17일 개교한\n국립학교로서, 균형 잡힌 성장을 지향하는 학교입니다.\n학문 탐구와 더불어 마음을 닦는 인성 교육, 그리고 몸을 건강하게 기르는 체육 활동이 조화롭게 이루어지고 있습니다.\n본교는 과학 중점학교로서 기초 학력을\n넘어 탐구 중심 수업과 프로젝트형 과학\n활동을 활발히 운영하고 있습니다.',
-    irradiance: '000', moduleTemp: '00.0', trees: '000,000',
+    irradiance: '000', moduleTemp: '00.0', trees: '00,000', /* 나무심는 효과 최대 5자리 */
     current: '00.0', capacity: '00.0', co2: '00.0', ratio: '00%', ratioValue: 45,
     contactShort: '문의 000-000-0000', phone: '000-000-0000',
     metrics: [
@@ -488,9 +512,15 @@ button:focus-visible{outline:3px solid #1a5bc0;outline-offset:2px}
     <div class="st"><b class="num" style="font-size:30px;background:${st.c}">${i + 1}</b>
       <div><div class="jua" style="font-size:26px">${esc(st.t)}</div><div class="nk" style="font-size:17px;font-weight:500;color:#5e5878">${esc(st.d)}</div></div></div>`).join('');
   document.getElementById('t4-bar').style.width = data.ratioValue + '%';
-  const now = new Date();
-  document.getElementById('t4-time').textContent = now.toTimeString().slice(0, 5);
-  document.getElementById('t4-date').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 (${'일월화수목금토'[now.getDay()]})`;
+  /* 날짜 · 시간 — 「12월 12일 (토)」 · 「14:30」, 1초마다 갱신 */
+  const tick = () => {
+    const d = new Date();
+    const date = `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
+    const time = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    document.querySelectorAll('[data-clock="date"], #t4-date').forEach(el => { if (el.textContent !== date) el.textContent = date; });
+    document.querySelectorAll('[data-clock="time"], #t4-time').forEach(el => { if (el.textContent !== time) el.textContent = time; });
+  };
+  tick(); setInterval(tick, 1000);
 
   document.querySelectorAll('[data-bind]').forEach(el => { el.textContent = data[el.dataset.bind]; });
   /* 제목 옆 설비용량 (고정값) */
